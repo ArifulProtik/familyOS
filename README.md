@@ -1,4 +1,4 @@
-# familyOS
+# cupcake
 
 Full-stack **Laravel Rust** application powered by **Inertia v3**, **Svelte 5**, **Tailwind CSS v4**, **PostgreSQL**, and **Bun**.
 

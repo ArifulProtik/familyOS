@@ -1,16 +1,16 @@
-# familyOS Initial Setup Design
+# cupcake Initial Setup Design
 
 **Date:** 2026-12-25
-**Repository:** `https://github.com/ArifulProtik/familyOS.git`
+**Repository:** `https://github.com/ArifulProtik/cupcake.git`
 **Default Branch:** `main`
 
 ## Goal
 
-Bootstrap the `familyOS` repository from an empty directory with:
+Bootstrap the `cupcake` repository from an empty directory with:
 
-1. Git and GitHub repository connection (`origin` pointing to `ArifulProtik/familyOS.git`).
+1. Git and GitHub repository connection (`origin` pointing to `ArifulProtik/cupcake.git`).
 2. A **Laravel Rust** backend wired to **Inertia + Svelte 5** (runes, TypeScript, Tailwind CSS) with a minimal welcome page.
-3. Local **PostgreSQL** database (`family_os`) configured via gitignored `.env` (safe placeholders only in `.env.example`).
+3. Local **PostgreSQL** database (`cupcake_app`) configured via gitignored `.env` (safe placeholders only in `.env.example`).
 4. **Bun** (upgraded to latest) as the JavaScript package manager and script runner.
 5. Linting, formatting, and typechecking for both Rust and frontend code.
 6. **Lefthook** pre-commit hooks for fast staged-file verification.
@@ -22,8 +22,8 @@ Bootstrap the `familyOS` repository from an empty directory with:
 
 - Scaffolded with the official Laravel CLI (`laravel new --rust`).
 - PostgreSQL database driver feature enabled in `Cargo.toml` matching the scaffolded framework version.
-- Local database name: `family_os` (created on locally installed PostgreSQL; credentials stored strictly in gitignored `.env`, never committed).
-- `.env.example` contains placeholder values only (`DATABASE_URL=postgres://username:password@localhost:5432/family_os`).
+- Local database name: `cupcake_app` (created on locally installed PostgreSQL; credentials stored strictly in gitignored `.env`, never committed).
+- `.env.example` contains placeholder values only (`DATABASE_URL=postgres://username:password@localhost:5432/cupcake_app`).
 
 ### Frontend (Inertia + Svelte 5)
 
@@ -73,9 +73,9 @@ Bootstrap the `familyOS` repository from an empty directory with:
 ## Verification Criteria
 
 - `bun --version` reflects the upgraded version.
-- Local Postgres database `family_os` exists and connects cleanly using `.env`.
-- Initial migrations (if provided by the scaffold) succeed against `family_os`.
+- Local Postgres database `cupcake_app` exists and connects cleanly using `.env`.
+- Initial migrations (if provided by the scaffold) succeed against `cupcake_app`.
 - `cargo fmt --check`, `cargo clippy --all-targets -- -D warnings`, `cargo test` pass.
 - `bun run format:check`, `bun run lint`, `bun run check`, `bun run build` pass.
 - `lefthook` hooks are installed and run cleanly on commit.
-- Remote `origin` is connected and `main` is pushed cleanly to `https://github.com/ArifulProtik/familyOS.git`.
+- Remote `origin` is connected and `main` is pushed cleanly to `https://github.com/ArifulProtik/cupcake.git`.

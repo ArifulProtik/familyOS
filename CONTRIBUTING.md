@@ -1,4 +1,4 @@
-# Contributing to familyOS
+# Contributing to cupcake
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@
 
 1. Copy `.env.example` to `.env` and update `DATABASE_URL` with your local PostgreSQL credentials.
 2. Generate an app key if empty: `laravel key:generate` (or `cargo run -- key:generate`).
-3. Create your local database (e.g. `createdb family_os`).
+3. Create your local database (e.g. `createdb cupcake_app`).
 4. Install frontend dependencies and git hooks:
     ```sh
     bun install

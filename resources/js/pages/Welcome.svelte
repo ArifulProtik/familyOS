@@ -7,7 +7,7 @@
 </script>
 
 <svelte:head>
-    <title>familyOS</title>
+    <title>cupcake</title>
 </svelte:head>
 
 <div
@@ -19,7 +19,7 @@
         <p class="mb-2 text-xs font-medium tracking-widest text-[#706f6c] uppercase dark:text-[#A1A09A]">
             Initial Setup
         </p>
-        <h1 class="mb-3 font-serif text-4xl font-normal tracking-tight">familyOS</h1>
+        <h1 class="mb-3 font-serif text-4xl font-normal tracking-tight">cupcake</h1>
         <p class="mb-6 text-sm leading-relaxed text-[#706f6c] dark:text-[#A1A09A]">
             Laravel Rust + Inertia + Svelte 5 + Tailwind CSS + PostgreSQL is up and ready.
         </p>
