@@ -48,7 +48,7 @@
         "prettier-plugin-tailwindcss": "^0.8.1",
         "svelte-check": "^4.8.2",
         "typescript-eslint": "^8.77.0",
-        "vite-plus": "1.8.0"
+        "vite-plus": "1.11.1"
     },
     "overrides": {
         "vite": "npm:@voidzero-dev/vite-plus-core@8.3.8001"
