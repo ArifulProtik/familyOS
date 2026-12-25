@@ -1,0 +1,48 @@
+name: Bug Report
+description: Report a reproducible bug in familyOS
+title: '[Bug]: '
+labels: ['bug']
+body:
+    - type: markdown
+      attributes:
+          value: Thanks for taking the time to report a bug. Please include enough detail to reproduce it.
+    - type: textarea
+      id: description
+      attributes:
+          label: Description
+          description: What happened, and what did you expect to happen?
+      validations:
+          required: true
+    - type: textarea
+      id: reproduction
+      attributes:
+          label: Steps to Reproduce
+          description: Minimal steps to trigger the bug.
+          placeholder: |
+              1. Go to '...'
+              2. Click on '...'
+              3. See error
+      validations:
+          required: true
+    - type: dropdown
+      id: area
+      attributes:
+          label: Area
+          options:
+              - Backend (Laravel Rust)
+              - Frontend (Svelte 5 / Inertia)
+              - Database (PostgreSQL)
+              - Tooling / CI / Dev Setup
+              - Other
+      validations:
+          required: true
+    - type: textarea
+      id: environment
+      attributes:
+          label: Environment
+          description: OS, Rust version, Bun version, PostgreSQL version, browser, etc.
+    - type: textarea
+      id: logs
+      attributes:
+          label: Logs / Screenshots
+          render: text

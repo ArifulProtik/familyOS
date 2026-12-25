@@ -1,0 +1,22 @@
+pre-commit:
+    parallel: true
+    commands:
+        rustfmt:
+            glob: '*.rs'
+            run: cargo fmt -- --check
+
+        clippy:
+            glob: '{*.rs,Cargo.toml,Cargo.lock}'
+            run: cargo clippy --all-targets -- -D warnings
+
+        eslint:
+            glob: '*.{js,ts,svelte,mjs,cjs}'
+            run: bunx eslint {staged_files}
+
+        prettier:
+            glob: '*.{js,ts,svelte,css,html,json,md,yml,yaml}'
+            run: bunx prettier --check {staged_files}
+
+        svelte-check:
+            glob: '*.{svelte,ts}'
+            run: bun run check
