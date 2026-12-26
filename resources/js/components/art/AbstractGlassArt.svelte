@@ -7,6 +7,9 @@
 
     let { compact = false, interactive = true, class: className = '' }: Props = $props();
 
+    // Unique per-instance ID prefix so hidden mobile + visible desktop SVGs never collide on url(#...)
+    const uid = $props.id();
+
     let container: HTMLDivElement | undefined = $state();
     let offsetX = $state(0);
     let offsetY = $state(0);
@@ -90,122 +93,122 @@
     style:--py="{offsetY.toFixed(2)}px"
     class="art-stage relative overflow-hidden {compact ? 'rounded-2xl' : 'rounded-[28px]'} {className}"
 >
-    <!-- Soft luminous base wash -->
-    <div class="art-ambient art-ambient-iris"></div>
-    <div class="art-ambient art-ambient-rose"></div>
-    <div class="art-ambient art-ambient-sky"></div>
+    <!-- Soft luminous botanical atmosphere -->
+    <div class="art-ambient art-ambient-pine"></div>
+    <div class="art-ambient art-ambient-sand"></div>
+    <div class="art-ambient art-ambient-mint"></div>
 
-    <!-- Crisp sculpted translucent geometry with explicit gradient stops -->
+    <!-- Crisp sculpted translucent geometry with unique per-instance IDs -->
     <svg
         viewBox="0 0 800 960"
         preserveAspectRatio="xMidYMid slice"
         class="pointer-events-none absolute inset-0 h-full w-full"
     >
         <defs>
-            <!-- Sculpted Iris Sphere -->
-            <radialGradient id="c-sphere-iris" cx="32%" cy="28%" r="72%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-                <stop offset="28%" stop-color="#c4b5fd" stop-opacity="0.95" />
-                <stop offset="62%" stop-color="#6366f1" stop-opacity="0.92" />
-                <stop offset="100%" stop-color="#4338ca" stop-opacity="0.96" />
+            <!-- Deep Pine Emerald Hero Sphere -->
+            <radialGradient id="{uid}-sphere-pine" cx="30%" cy="26%" r="74%">
+                <stop offset="0%" stop-color="#c9ebd8" />
+                <stop offset="28%" stop-color="#4e9b7c" />
+                <stop offset="66%" stop-color="#174d3a" />
+                <stop offset="100%" stop-color="#0b281e" />
             </radialGradient>
 
-            <!-- Sculpted Rose Glass Sphere -->
-            <radialGradient id="c-sphere-rose" cx="35%" cy="28%" r="70%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98" />
-                <stop offset="30%" stop-color="#fecdd3" stop-opacity="0.96" />
-                <stop offset="68%" stop-color="#fb7185" stop-opacity="0.9" />
-                <stop offset="100%" stop-color="#e11d48" stop-opacity="0.88" />
+            <!-- Warm Sunlit Sand Sphere -->
+            <radialGradient id="{uid}-sphere-sand" cx="32%" cy="26%" r="72%">
+                <stop offset="0%" stop-color="#fff8eb" />
+                <stop offset="32%" stop-color="#f3d5a5" />
+                <stop offset="72%" stop-color="#cf9b52" />
+                <stop offset="100%" stop-color="#94672d" />
             </radialGradient>
 
-            <!-- Sculpted Sky Pearl Sphere -->
-            <radialGradient id="c-sphere-sky" cx="30%" cy="24%" r="72%">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
-                <stop offset="38%" stop-color="#bae6fd" stop-opacity="0.94" />
-                <stop offset="76%" stop-color="#38bdf8" stop-opacity="0.88" />
-                <stop offset="100%" stop-color="#0284c7" stop-opacity="0.82" />
+            <!-- Translucent Mint Pearl Sphere -->
+            <radialGradient id="{uid}-sphere-mint" cx="30%" cy="24%" r="72%">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="36%" stop-color="#d2efe2" />
+                <stop offset="78%" stop-color="#76b89c" />
+                <stop offset="100%" stop-color="#3c7a62" />
             </radialGradient>
 
-            <!-- Sweeping Frosted Ribbon A -->
-            <linearGradient id="c-ribbon-main" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#818cf8" stop-opacity="0.72" />
-                <stop offset="48%" stop-color="#c084fc" stop-opacity="0.58" />
-                <stop offset="100%" stop-color="#fb7185" stop-opacity="0.55" />
+            <!-- Sweeping Pine-to-Sage Ribbon -->
+            <linearGradient id="{uid}-ribbon-main" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1d6149" stop-opacity="0.72" />
+                <stop offset="50%" stop-color="#5d9d82" stop-opacity="0.5" />
+                <stop offset="100%" stop-color="#e3b878" stop-opacity="0.48" />
             </linearGradient>
 
-            <!-- Sweeping Glass Ribbon B -->
-            <linearGradient id="c-ribbon-glass" x1="100%" y1="0%" x2="0%" y2="100%">
+            <!-- Sweeping Frosted Cream Ribbon -->
+            <linearGradient id="{uid}-ribbon-glass" x1="100%" y1="0%" x2="0%" y2="100%">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
-                <stop offset="52%" stop-color="#e0e7ff" stop-opacity="0.62" />
-                <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.48" />
+                <stop offset="55%" stop-color="#e6efe9" stop-opacity="0.62" />
+                <stop offset="100%" stop-color="#d8e8df" stop-opacity="0.42" />
             </linearGradient>
 
-            <!-- Pill Arch Gradient -->
-            <linearGradient id="c-arch" x1="0%" y1="0%" x2="100%" y2="100%">
+            <!-- Sculpted Arch Gradient -->
+            <linearGradient id="{uid}-arch" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88" />
-                <stop offset="50%" stop-color="#e0e7ff" stop-opacity="0.75" />
-                <stop offset="100%" stop-color="#fce7f3" stop-opacity="0.65" />
+                <stop offset="52%" stop-color="#e3ede7" stop-opacity="0.68" />
+                <stop offset="100%" stop-color="#f3eadb" stop-opacity="0.58" />
             </linearGradient>
 
             <!-- Precision Ring Stroke -->
-            <linearGradient id="c-ring-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.48" />
-                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.85" />
-                <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.38" />
+            <linearGradient id="{uid}-ring-stroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#174d3a" stop-opacity="0.5" />
+                <stop offset="50%" stop-color="#ffffff" stop-opacity="0.9" />
+                <stop offset="100%" stop-color="#c4944d" stop-opacity="0.45" />
             </linearGradient>
 
-            <!-- Soft Ground Shadows -->
-            <radialGradient id="c-shadow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#312e81" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#312e81" stop-opacity="0" />
+            <!-- Soft Ground Shadow -->
+            <radialGradient id="{uid}-shadow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#0f2f23" stop-opacity="0.22" />
+                <stop offset="100%" stop-color="#0f2f23" stop-opacity="0" />
             </radialGradient>
         </defs>
 
-        <!-- Subtle precision dot matrix behind hero forms -->
-        <g fill="#4f46e5" fill-opacity="0.12">
+        <!-- Subtle precision architectural dot grid -->
+        <g fill="#174d3a" fill-opacity="0.11">
             {#each [120, 200, 280, 360, 440, 520, 600, 680] as x (x)}
                 {#each [120, 200, 280, 360, 440, 520, 600, 680, 760, 840] as y (y)}
-                    <circle cx={x} cy={y} r="1.6" />
+                    <circle cx={x} cy={y} r="1.5" />
                 {/each}
             {/each}
         </g>
 
-        <!-- Sweeping vibrant silk ribbon (back layer) -->
+        <!-- Sweeping vibrant ribbon (back layer) -->
         <g class="layer-ribbon-back">
             <path
-                d="M -60 680 C 120 440, 280 710, 470 500 C 610 345, 720 380, 880 210 L 880 390 C 710 560, 595 520, 465 660 C 275 865, 110 610, -60 830 Z"
-                fill="url(#c-ribbon-main)"
+                d="M -60 690 C 120 450, 280 715, 470 505 C 610 350, 720 385, 880 215 L 880 390 C 710 560, 595 520, 465 660 C 275 865, 110 615, -60 835 Z"
+                fill="url(#{uid}-ribbon-main)"
             />
         </g>
 
-        <!-- Precision orbital rings -->
+        <!-- Precision rotating orbital rings -->
         <g class="layer-orbit" fill="none">
             <ellipse
                 cx="400"
                 cy="470"
                 rx="300"
                 ry="120"
-                stroke="url(#c-ring-stroke)"
+                stroke="url(#{uid}-ring-stroke)"
                 stroke-width="1.6"
                 transform="rotate(-24 400 470)"
             />
             <ellipse
                 cx="400"
                 cy="470"
-                rx="235"
-                ry="235"
+                rx="236"
+                ry="236"
                 stroke="#ffffff"
-                stroke-opacity="0.72"
+                stroke-opacity="0.78"
                 stroke-width="1.4"
                 stroke-dasharray="10 14"
             />
-            <circle cx="400" cy="470" r="165" stroke="#4f46e5" stroke-opacity="0.16" stroke-width="1.2" />
+            <circle cx="400" cy="470" r="165" stroke="#174d3a" stroke-opacity="0.16" stroke-width="1.2" />
         </g>
 
-        <!-- Soft depth shadows under central shapes -->
-        <ellipse cx="400" cy="690" rx="180" ry="26" fill="url(#c-shadow)" class="layer-shadow" />
+        <!-- Soft depth shadow beneath central sculpture -->
+        <ellipse cx="400" cy="696" rx="185" ry="26" fill="url(#{uid}-shadow)" class="layer-shadow" />
 
-        <!-- Sculpted tilted frosted glass torus / capsule frame -->
+        <!-- Sculpted tilted frosted capsule frame -->
         <g class="layer-capsule">
             <rect
                 x="230"
@@ -213,10 +216,10 @@
                 width="340"
                 height="390"
                 rx="170"
-                fill="url(#c-arch)"
+                fill="url(#{uid}-arch)"
                 stroke="#ffffff"
                 stroke-width="2"
-                stroke-opacity="0.9"
+                stroke-opacity="0.92"
                 transform="rotate(-14 400 460)"
             />
             <rect
@@ -225,11 +228,11 @@
                 width="216"
                 height="264"
                 rx="108"
-                fill="#f8f9ff"
-                fill-opacity="0.45"
+                fill="#f6f8f6"
+                fill-opacity="0.46"
                 stroke="#ffffff"
                 stroke-width="1.5"
-                stroke-opacity="0.75"
+                stroke-opacity="0.78"
                 transform="rotate(-14 400 460)"
             />
         </g>
@@ -238,30 +241,30 @@
         <g class="layer-ribbon-front">
             <path
                 d="M -60 520 C 130 620, 290 360, 500 430 C 660 484, 750 370, 860 320 L 860 385 C 745 438, 650 555, 488 500 C 292 434, 132 688, -60 588 Z"
-                fill="url(#c-ribbon-glass)"
+                fill="url(#{uid}-ribbon-glass)"
                 stroke="#ffffff"
-                stroke-opacity="0.85"
+                stroke-opacity="0.88"
                 stroke-width="1.25"
             />
         </g>
 
-        <!-- Sculpted Iris Hero Sphere -->
-        <g class="layer-sphere-iris">
-            <circle cx="468" cy="368" r="102" fill="url(#c-sphere-iris)" />
+        <!-- Sculpted Deep Pine Hero Sphere -->
+        <g class="layer-sphere-pine">
+            <circle cx="468" cy="368" r="102" fill="url(#{uid}-sphere-pine)" />
             <ellipse
-                cx="436"
-                cy="328"
+                cx="434"
+                cy="326"
                 rx="34"
-                ry="18"
+                ry="17"
                 fill="#ffffff"
-                fill-opacity="0.55"
-                transform="rotate(-28 436 328)"
+                fill-opacity="0.48"
+                transform="rotate(-28 434 326)"
             />
         </g>
 
-        <!-- Sculpted Berry-Rose Floating Sphere -->
-        <g class="layer-sphere-rose">
-            <circle cx="290" cy="568" r="68" fill="url(#c-sphere-rose)" />
+        <!-- Sculpted Warm Sand Sphere -->
+        <g class="layer-sphere-sand">
+            <circle cx="290" cy="568" r="68" fill="url(#{uid}-sphere-sand)" />
             <ellipse
                 cx="268"
                 cy="542"
@@ -273,25 +276,25 @@
             />
         </g>
 
-        <!-- Sculpted Sky Accent Sphere -->
-        <g class="layer-sphere-sky">
-            <circle cx="535" cy="596" r="42" fill="url(#c-sphere-sky)" />
+        <!-- Sculpted Mint Pearl Sphere -->
+        <g class="layer-sphere-mint">
+            <circle cx="535" cy="596" r="42" fill="url(#{uid}-sphere-mint)" />
             <ellipse
                 cx="521"
                 cy="580"
                 rx="13"
                 ry="7"
                 fill="#ffffff"
-                fill-opacity="0.7"
+                fill-opacity="0.72"
                 transform="rotate(-24 521 580)"
             />
         </g>
 
-        <!-- Tiny crisp pearl satellites -->
+        <!-- Small crisp accent satellites -->
         <g class="layer-orbit-dot">
-            <circle cx="195" cy="340" r="12" fill="#ffffff" fill-opacity="0.95" />
-            <circle cx="628" cy="435" r="9" fill="#5e5ce6" fill-opacity="0.85" />
-            <circle cx="388" cy="212" r="7" fill="#fb7185" fill-opacity="0.9" />
+            <circle cx="196" cy="340" r="11" fill="#ffffff" fill-opacity="0.96" />
+            <circle cx="628" cy="435" r="9" fill="#174d3a" fill-opacity="0.88" />
+            <circle cx="388" cy="212" r="7" fill="#d9a45c" fill-opacity="0.92" />
         </g>
     </svg>
 
@@ -301,22 +304,22 @@
 
 <style>
     .art-stage {
-        background: linear-gradient(155deg, #f3f2ff 0%, #eef4ff 48%, #fff1f5 100%);
+        background: linear-gradient(155deg, #e7efe9 0%, #f1f4ef 48%, #f4ede0 100%);
     }
 
     :global(:root.dark) .art-stage {
-        background: linear-gradient(155deg, #131326 0%, #0f172a 52%, #1f1221 100%);
+        background: linear-gradient(155deg, #101f19 0%, #0f1713 52%, #1d1911 100%);
     }
 
     .art-frame {
         box-shadow:
             inset 0 1px 0 rgb(255 255 255 / 0.85),
-            inset 0 0 0 1px rgb(20 20 24 / 0.06);
+            inset 0 0 0 1px rgb(18 24 20 / 0.06);
     }
 
     :global(:root.dark) .art-frame {
         box-shadow:
-            inset 0 1px 0 rgb(255 255 255 / 0.14),
+            inset 0 1px 0 rgb(255 255 255 / 0.12),
             inset 0 0 0 1px rgb(255 255 255 / 0.08);
     }
 
@@ -328,32 +331,32 @@
         will-change: transform;
     }
 
-    .art-ambient-iris {
+    .art-ambient-pine {
         top: -8%;
         right: -6%;
         height: 55%;
         width: 58%;
-        background: radial-gradient(circle, rgb(129 140 248 / 0.42) 0%, transparent 70%);
+        background: radial-gradient(circle, rgb(46 125 93 / 0.34) 0%, transparent 70%);
         transform: translate3d(calc(var(--px) * -0.4), calc(var(--py) * -0.4), 0);
         animation: drift-ambient-a 16s ease-in-out infinite alternate;
     }
 
-    .art-ambient-rose {
+    .art-ambient-sand {
         bottom: -10%;
         left: -8%;
         height: 54%;
         width: 58%;
-        background: radial-gradient(circle, rgb(251 113 133 / 0.36) 0%, transparent 70%);
+        background: radial-gradient(circle, rgb(227 184 120 / 0.42) 0%, transparent 70%);
         transform: translate3d(calc(var(--px) * 0.45), calc(var(--py) * 0.45), 0);
         animation: drift-ambient-b 18s ease-in-out infinite alternate;
     }
 
-    .art-ambient-sky {
+    .art-ambient-mint {
         bottom: 14%;
         right: 6%;
         height: 40%;
         width: 44%;
-        background: radial-gradient(circle, rgb(56 189 248 / 0.34) 0%, transparent 70%);
+        background: radial-gradient(circle, rgb(134 201 173 / 0.36) 0%, transparent 70%);
         transform: translate3d(calc(var(--px) * 0.3), calc(var(--py) * -0.3), 0);
         animation: drift-ambient-a 14s ease-in-out infinite alternate-reverse;
     }
@@ -387,26 +390,26 @@
         animation: float-sphere-b 9s ease-in-out infinite alternate;
     }
 
-    .layer-sphere-iris {
+    .layer-sphere-pine {
         transform-origin: 468px 368px;
         transform: translate3d(calc(var(--px) * 0.95), calc(var(--py) * 0.85), 0);
         animation: float-sphere-a 8.5s ease-in-out infinite alternate;
     }
 
-    .layer-sphere-rose {
+    .layer-sphere-sand {
         transform-origin: 290px 568px;
         transform: translate3d(calc(var(--px) * -0.75), calc(var(--py) * 0.65), 0);
         animation: float-sphere-b 10.5s ease-in-out infinite alternate;
     }
 
-    .layer-sphere-sky {
+    .layer-sphere-mint {
         transform-origin: 535px 596px;
         transform: translate3d(calc(var(--px) * 1.15), calc(var(--py) * -0.75), 0);
         animation: float-sphere-c 7.5s ease-in-out infinite alternate;
     }
 
     .layer-shadow {
-        transform-origin: 400px 690px;
+        transform-origin: 400px 696px;
         animation: breathe-shadow 8.5s ease-in-out infinite alternate;
     }
 
@@ -509,17 +512,17 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .art-ambient-iris,
-        .art-ambient-rose,
-        .art-ambient-sky,
+        .art-ambient-pine,
+        .art-ambient-sand,
+        .art-ambient-mint,
         .layer-ribbon-back,
         .layer-ribbon-front,
         .layer-capsule,
         .layer-orbit,
         .layer-orbit-dot,
-        .layer-sphere-iris,
-        .layer-sphere-rose,
-        .layer-sphere-sky,
+        .layer-sphere-pine,
+        .layer-sphere-sand,
+        .layer-sphere-mint,
         .layer-shadow {
             animation: none;
         }

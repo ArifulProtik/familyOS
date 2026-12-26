@@ -6,59 +6,59 @@
 @source not '../../storage';
 @source not '../../target';
 
-/* Default: Crisp Light Mode (opt-in dark theme via `.dark` on <html>) */
+/* Default: Stone & Deep Pine Emerald Light Mode (opt-in dark theme via `.dark` on <html>) */
 :root {
-    --cupcake-canvas: #fafafb;
+    --cupcake-canvas: #f6f7f5;
     --cupcake-surface: #ffffff;
-    --cupcake-surface-subtle: #f1f1f5;
-    --cupcake-ink: #141418;
-    --cupcake-ink-muted: #666672;
-    --cupcake-line: #e2e2e8;
-    --cupcake-line-strong: #c8c8d2;
-    --cupcake-primary: #18181b;
-    --cupcake-primary-hover: #2c2c34;
+    --cupcake-surface-subtle: #eceee9;
+    --cupcake-ink: #121814;
+    --cupcake-ink-muted: #5b655e;
+    --cupcake-line: #dce1da;
+    --cupcake-line-strong: #bcc4b9;
+    --cupcake-primary: #174d3a;
+    --cupcake-primary-hover: #113b2c;
     --cupcake-primary-ink: #ffffff;
-    --cupcake-accent: #5e5ce6;
-    --cupcake-accent-hover: #4b49d4;
+    --cupcake-accent: #174d3a;
+    --cupcake-accent-hover: #113b2c;
     --cupcake-accent-ink: #ffffff;
-    --cupcake-accent-ring: rgb(94 92 230 / 0.2);
-    --cupcake-rose: #fb7185;
-    --cupcake-danger: #dc2626;
-    --cupcake-danger-surface: #fef2f2;
-    --cupcake-danger-line: rgb(220 38 38 / 0.22);
-    --cupcake-success: #16a34a;
-    --cupcake-success-surface: #f0fdf4;
-    --cupcake-success-line: rgb(22 163 74 / 0.22);
+    --cupcake-accent-ring: rgb(23 77 58 / 0.16);
+    --cupcake-sand: #e3b878;
+    --cupcake-danger: #c62828;
+    --cupcake-danger-surface: #fdf2f2;
+    --cupcake-danger-line: rgb(198 40 40 / 0.22);
+    --cupcake-success: #1b6b46;
+    --cupcake-success-surface: #eef7f2;
+    --cupcake-success-line: rgb(27 107 70 / 0.22);
     --cupcake-glass: rgb(255 255 255 / 0.78);
     --cupcake-glass-line: rgb(255 255 255 / 0.85);
-    --cupcake-shadow-sm: 0 1px 2px rgb(20 20 24 / 0.04), 0 6px 20px rgb(20 20 24 / 0.05);
-    --cupcake-shadow-md: 0 4px 12px rgb(20 20 24 / 0.06), 0 20px 48px -12px rgb(20 20 24 / 0.14);
+    --cupcake-shadow-sm: 0 1px 2px rgb(18 24 20 / 0.04), 0 6px 20px rgb(18 24 20 / 0.05);
+    --cupcake-shadow-md: 0 4px 12px rgb(18 24 20 / 0.06), 0 20px 48px -12px rgb(18 24 20 / 0.14);
     color-scheme: light;
 }
 
 :root.dark {
-    --cupcake-canvas: #0b0b0f;
-    --cupcake-surface: #14141a;
-    --cupcake-surface-subtle: #1d1d26;
-    --cupcake-ink: #f5f5f8;
-    --cupcake-ink-muted: #9898a6;
-    --cupcake-line: #2a2a36;
-    --cupcake-line-strong: #3c3c4c;
-    --cupcake-primary: #f5f5f8;
-    --cupcake-primary-hover: #e2e2ea;
-    --cupcake-primary-ink: #141418;
-    --cupcake-accent: #818cf8;
-    --cupcake-accent-hover: #a5b4fc;
-    --cupcake-accent-ink: #0b0b0f;
-    --cupcake-accent-ring: rgb(129 140 248 / 0.28);
-    --cupcake-rose: #fb7185;
+    --cupcake-canvas: #0c100e;
+    --cupcake-surface: #141a17;
+    --cupcake-surface-subtle: #1d2521;
+    --cupcake-ink: #f1f4f1;
+    --cupcake-ink-muted: #93a198;
+    --cupcake-line: #28332c;
+    --cupcake-line-strong: #39483e;
+    --cupcake-primary: #6ec49c;
+    --cupcake-primary-hover: #8bd3b1;
+    --cupcake-primary-ink: #0c100e;
+    --cupcake-accent: #6ec49c;
+    --cupcake-accent-hover: #8bd3b1;
+    --cupcake-accent-ink: #0c100e;
+    --cupcake-accent-ring: rgb(110 196 156 / 0.26);
+    --cupcake-sand: #e3b878;
     --cupcake-danger: #f87171;
-    --cupcake-danger-surface: #2a1216;
+    --cupcake-danger-surface: #2a1414;
     --cupcake-danger-line: rgb(248 113 113 / 0.28);
-    --cupcake-success: #4ade80;
-    --cupcake-success-surface: #102418;
-    --cupcake-success-line: rgb(74 222 128 / 0.28);
-    --cupcake-glass: rgb(20 20 26 / 0.72);
+    --cupcake-success: #6ec49c;
+    --cupcake-success-surface: #10241b;
+    --cupcake-success-line: rgb(110 196 156 / 0.28);
+    --cupcake-glass: rgb(20 26 23 / 0.72);
     --cupcake-glass-line: rgb(255 255 255 / 0.12);
     --cupcake-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
     --cupcake-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 24px 56px -16px rgb(0 0 0 / 0.65);
@@ -84,7 +84,7 @@
     --color-accent: var(--cupcake-accent);
     --color-accent-hover: var(--cupcake-accent-hover);
     --color-accent-ink: var(--cupcake-accent-ink);
-    --color-rose: var(--cupcake-rose);
+    --color-sand: var(--cupcake-sand);
     --color-danger: var(--cupcake-danger);
     --color-danger-surface: var(--cupcake-danger-surface);
     --color-danger-line: var(--cupcake-danger-line);
@@ -114,13 +114,24 @@
         caret-color: var(--cupcake-accent);
     }
 
+    /* Keep browser autofill aligned with the surface token */
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    input:-webkit-autofill:active {
+        -webkit-text-fill-color: var(--cupcake-ink);
+        -webkit-box-shadow: 0 0 0 1000px var(--cupcake-surface) inset;
+        box-shadow: 0 0 0 1000px var(--cupcake-surface) inset;
+        transition: background-color 9999s ease-out 0s;
+    }
+
     ::selection {
-        background-color: rgb(94 92 230 / 0.16);
+        background-color: rgb(23 77 58 / 0.16);
         color: var(--cupcake-ink);
     }
 
     :root.dark ::selection {
-        background-color: rgb(129 140 248 / 0.32);
+        background-color: rgb(110 196 156 / 0.28);
         color: var(--cupcake-ink);
     }
 
