@@ -1,4 +1,8 @@
 <script lang="ts">
+    import { Link } from '@inertiajs/svelte';
+
+    import { BrandMark } from '@/components/ui';
+
     interface Props {
         error: {
             status: number;
@@ -9,15 +13,34 @@
     let { error }: Props = $props();
 </script>
 
-<div
-    class="flex min-h-screen items-center justify-center bg-white px-6 text-[#1b1b18] dark:bg-[#0a0a0a] dark:text-[#EDEDEC]"
->
-    <main class="flex items-center gap-4 text-[#706f6c] dark:text-[#A1A09A]">
-        <span
-            class="border-r border-[#1b1b18]/10 pr-4 text-lg font-medium text-[#1b1b18] dark:border-white/10 dark:text-[#EDEDEC]"
+<svelte:head>
+    <title>{error.status} — cupcake</title>
+</svelte:head>
+
+<div class="bg-canvas text-ink flex min-h-screen flex-col px-6 py-8">
+    <header class="mx-auto w-full max-w-5xl">
+        <Link
+            href="/"
+            class="focus-visible:outline-accent inline-flex rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-            {error.status}
-        </span>
-        <p class="text-sm">{error.message}</p>
+            <BrandMark />
+        </Link>
+    </header>
+
+    <main class="flex flex-1 items-center justify-center">
+        <div class="animate-cupcake-enter text-center">
+            <p class="text-ink text-[64px] leading-none font-semibold tracking-[-0.04em] tabular-nums">
+                {error.status}
+            </p>
+            <p class="text-ink-muted mt-3 text-[15px]">{error.message}</p>
+            <div class="mt-6">
+                <Link
+                    href="/"
+                    class="border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-subtle/60 focus-visible:outline-accent inline-flex h-10 items-center justify-center rounded-xl border px-4 text-[14px] font-medium transition-[background-color,border-color] focus-visible:outline-2 focus-visible:outline-offset-2"
+                >
+                    Back to home
+                </Link>
+            </div>
+        </div>
     </main>
 </div>
