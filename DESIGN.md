@@ -4,37 +4,41 @@ Quiet, high-craft studio neutrality inspired by Apple HIG clarity. Designed as a
 
 ## Principles
 
-1. **Calm surfaces, crisp hierarchy.** Content sits directly on the canvas with generous whitespace and clear type scale. Avoid nested card-inside-card boxes and decorative borders.
-2. **One focal moment per surface.** On auth pages, the animated glass artwork carries all the visual boldness while the form stays disciplined and legible.
-3. **Declare elevation once.** Use either a hairline border or a soft offset shadow—never both on the same plane.
-4. **Honest motion.** Subtle, GPU-composited motion (`transform`, `opacity`) with exponential ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`) and full `prefers-reduced-motion: reduce` support.
-5. **Accessible by default.** WCAG AA contrast (≥4.5:1 body, ≥3:1 large text), visible keyboard focus rings, proper label/error associations (`aria-invalid`, `aria-describedby`), and consistent stroke icons (`1.75px`).
+1. **Light mode default.** The app opens in crisp studio light mode (`color-scheme: light`). Dark mode is opt-in via `.dark` on `<html>` rather than silently mirroring OS dark mode.
+2. **Calm surfaces, crisp hierarchy.** Content sits directly on the porcelain canvas with generous whitespace and clear type scale. Avoid nested card-inside-card boxes and decorative borders.
+3. **One focal moment per surface.** On auth pages, the sculptural animated glass artwork carries the color and motion while the form stays obsidian-crisp and legible.
+4. **Declare elevation once.** Use either a hairline border or a soft offset shadow—never both on the same plane.
+5. **Honest motion.** Subtle, GPU-composited motion (`transform`, `opacity`, `translate`, `rotate`) with exponential ease-out (`cubic-bezier(0.22, 1, 0.36, 1)`) and full `prefers-reduced-motion: reduce` support.
+6. **Accessible by default.** WCAG AA contrast (≥4.5:1 body, ≥3:1 large text), visible keyboard focus rings, proper label/error associations (`aria-invalid`, `aria-describedby`), and consistent stroke icons (`1.75px`).
 
 ## Color Tokens
 
-Defined as semantic CSS custom properties in `resources/css/app.css` and exposed via `@theme inline` so light and dark modes adapt automatically.
+Defined as semantic CSS custom properties in `resources/css/app.css` and exposed via `@theme inline`.
 
-| Token             | Light     | Dark      | Usage                                       |
-| ----------------- | --------- | --------- | ------------------------------------------- |
-| `canvas`          | `#F5F5F7` | `#000000` | Primary page background                     |
-| `surface`         | `#FFFFFF` | `#141416` | Inputs, elevated sheets, controls           |
-| `surface-subtle`  | `#EBEBF0` | `#1C1C1E` | Secondary fills, pills, subtle hover states |
-| `ink`             | `#1D1D1F` | `#F5F5F7` | Primary text                                |
-| `ink-muted`       | `#6E6E73` | `#98989D` | Labels, hints, secondary links              |
-| `line`            | `#D2D2D7` | `#2C2C2E` | Hairline borders & dividers                 |
-| `line-strong`     | `#AEAEB2` | `#3A3A3C` | Hover border emphasis                       |
-| `accent`          | `#0071E3` | `#0A84FF` | Primary actions, focus rings, active links  |
-| `accent-hover`    | `#0077ED` | `#409CFF` | Primary hover state                         |
-| `danger`          | `#D70015` | `#FF453A` | Validation & auth errors                    |
-| `danger-surface`  | `#FFF2F2` | `#2A1214` | Error alert tint                            |
-| `success`         | `#248A3D` | `#30D158` | Confirmation & status messages              |
-| `success-surface` | `#F0FAF2` | `#102416` | Success alert tint                          |
+| Token             | Light (Default) | Dark (`.dark`) | Usage                                       |
+| ----------------- | --------------- | -------------- | ------------------------------------------- |
+| `canvas`          | `#FAFAFB`       | `#0B0B0F`      | Primary porcelain page background           |
+| `surface`         | `#FFFFFF`       | `#14141A`      | Inputs, elevated sheets, controls           |
+| `surface-subtle`  | `#F1F1F5`       | `#1D1D26`      | Secondary fills, pills, subtle hover states |
+| `ink`             | `#141418`       | `#F5F5F8`      | Primary text                                |
+| `ink-muted`       | `#666672`       | `#9898A6`      | Labels, hints, secondary links              |
+| `line`            | `#E2E2E8`       | `#2A2A36`      | Hairline borders & dividers                 |
+| `line-strong`     | `#C8C8D2`       | `#3C3C4C`      | Hover border emphasis                       |
+| `primary`         | `#18181B`       | `#F5F5F8`      | Primary action button fill                  |
+| `primary-ink`     | `#FFFFFF`       | `#141418`      | Primary action button text                  |
+| `accent`          | `#5E5CE6`       | `#818CF8`      | Focus rings, active links, brand accent dot |
+| `accent-hover`    | `#4B49D4`       | `#A5B4FC`      | Active link hover                           |
+| `rose`            | `#FB7185`       | `#FB7185`      | Secondary artwork/expressive accent         |
+| `danger`          | `#DC2626`       | `#F87171`      | Validation & auth errors                    |
+| `danger-surface`  | `#FEF2F2`       | `#2A1216`      | Error alert tint                            |
+| `success`         | `#16A34A`       | `#4ADE80`      | Confirmation & status messages              |
+| `success-surface` | `#F0FDF4`       | `#102418`      | Success alert tint                          |
 
 ## Typography
 
 - **Primary font:** `Instrument Sans`, falling back to `-apple-system, BlinkMacSystemFont, 'SF Pro Text', ui-sans-serif, system-ui, sans-serif`.
 - **Headings:** Tight tracking (`-0.025em`), balanced line wrap, font-weight `600`.
-- **Body / Controls:** `15px` (`0.9375rem`) with `1.5` line height for calm scanability.
+- **Body / Controls:** `15px` (`0.9375rem`) with `1.5` line height.
 - **Data / Codes:** `tabular-nums` for timers, counters, and numeric readouts.
 - Avoid ALL-CAPS tracked eyebrow labels above headings.
 
@@ -46,18 +50,13 @@ Defined as semantic CSS custom properties in `resources/css/app.css` and exposed
 - Small badges & pills: `9999px` (`rounded-full`)
 - Auth form measure: `max-w-[380px]`, vertical field gap `16px` (`space-y-4`)
 
+## Routing Convention
+
+- `GET /` renders `auth/Login` directly for guests, and `Welcome` (signed-in app home) once authenticated.
+- `GET /login` continues to work for redirects and bookmarks; authenticated users hitting guest-only auth routes redirect to `/`.
+
 ## Reusable Component Inventory
 
-- **UI Primitives (`resources/js/components/ui/`):**
-    - `Button.svelte` — `primary | secondary | ghost | danger`, `sm | md | lg`, `loading`, `fullWidth`
-    - `Input.svelte` — label, hint, inline error, `trailing` / `labelTrailing` snippets, accessible attributes
-    - `PasswordInput.svelte` — wraps `Input` with accessible show/hide visibility toggle
-    - `Checkbox.svelte` — custom rounded checkbox with animated checkmark SVG
-    - `Alert.svelte` — `info | success | danger` inline banner with consistent stroke icons
-    - `Surface.svelte` — `elevated | glass | subtle` container primitive
-    - `Divider.svelte` — hairline divider with optional centered label
-    - `BrandMark.svelte` — minimal geometric `cupcake` emblem and wordmark
-- **Art (`resources/js/components/art/`):**
-    - `AbstractGlassArt.svelte` — layered refracted glass-ribbon artwork with calm GPU-composited drift, optional desktop pointer parallax, and reduced-motion support
-- **Layouts (`resources/js/layouts/`):**
-    - `AuthLayout.svelte` — asymmetric split-screen shell on desktop, compact art band stack on mobile
+- **UI Primitives (`resources/js/components/ui/`):** `Button`, `Input`, `PasswordInput`, `Checkbox`, `Alert`, `Surface`, `Divider`, `BrandMark`
+- **Art (`resources/js/components/art/`):** `AbstractGlassArt` (explicit inline SVG gradients — never CSS vars in SVG `stop-color` attributes — with sculpted iris/rose/sky glass forms, silk ribbons, rotating orbital rings, and desktop pointer parallax)
+- **Layouts (`resources/js/layouts/`):** `AuthLayout`

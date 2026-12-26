@@ -6,55 +6,63 @@
 @source not '../../storage';
 @source not '../../target';
 
+/* Default: Crisp Light Mode (opt-in dark theme via `.dark` on <html>) */
 :root {
-    --cupcake-canvas: #f5f5f7;
+    --cupcake-canvas: #fafafb;
     --cupcake-surface: #ffffff;
-    --cupcake-surface-subtle: #ebebf0;
-    --cupcake-ink: #1d1d1f;
-    --cupcake-ink-muted: #6e6e73;
-    --cupcake-line: #d2d2d7;
-    --cupcake-line-strong: #aeaeb2;
-    --cupcake-accent: #0071e3;
-    --cupcake-accent-hover: #0077ed;
+    --cupcake-surface-subtle: #f1f1f5;
+    --cupcake-ink: #141418;
+    --cupcake-ink-muted: #666672;
+    --cupcake-line: #e2e2e8;
+    --cupcake-line-strong: #c8c8d2;
+    --cupcake-primary: #18181b;
+    --cupcake-primary-hover: #2c2c34;
+    --cupcake-primary-ink: #ffffff;
+    --cupcake-accent: #5e5ce6;
+    --cupcake-accent-hover: #4b49d4;
     --cupcake-accent-ink: #ffffff;
-    --cupcake-accent-ring: rgb(0 113 227 / 0.24);
-    --cupcake-danger: #d70015;
-    --cupcake-danger-surface: #fff2f2;
-    --cupcake-danger-line: rgb(215 0 21 / 0.22);
-    --cupcake-success: #248a3d;
-    --cupcake-success-surface: #f0faf2;
-    --cupcake-success-line: rgb(36 138 61 / 0.22);
-    --cupcake-glass: rgb(255 255 255 / 0.72);
-    --cupcake-glass-line: rgb(255 255 255 / 0.65);
-    --cupcake-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.04), 0 4px 16px rgb(0 0 0 / 0.04);
-    --cupcake-shadow-md: 0 2px 6px rgb(0 0 0 / 0.05), 0 16px 40px -12px rgb(0 0 0 / 0.12);
-    color-scheme: light dark;
+    --cupcake-accent-ring: rgb(94 92 230 / 0.2);
+    --cupcake-rose: #fb7185;
+    --cupcake-danger: #dc2626;
+    --cupcake-danger-surface: #fef2f2;
+    --cupcake-danger-line: rgb(220 38 38 / 0.22);
+    --cupcake-success: #16a34a;
+    --cupcake-success-surface: #f0fdf4;
+    --cupcake-success-line: rgb(22 163 74 / 0.22);
+    --cupcake-glass: rgb(255 255 255 / 0.78);
+    --cupcake-glass-line: rgb(255 255 255 / 0.85);
+    --cupcake-shadow-sm: 0 1px 2px rgb(20 20 24 / 0.04), 0 6px 20px rgb(20 20 24 / 0.05);
+    --cupcake-shadow-md: 0 4px 12px rgb(20 20 24 / 0.06), 0 20px 48px -12px rgb(20 20 24 / 0.14);
+    color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        --cupcake-canvas: #000000;
-        --cupcake-surface: #141416;
-        --cupcake-surface-subtle: #1c1c1e;
-        --cupcake-ink: #f5f5f7;
-        --cupcake-ink-muted: #98989d;
-        --cupcake-line: #2c2c2e;
-        --cupcake-line-strong: #3a3a3c;
-        --cupcake-accent: #0a84ff;
-        --cupcake-accent-hover: #409cff;
-        --cupcake-accent-ink: #ffffff;
-        --cupcake-accent-ring: rgb(10 132 255 / 0.3);
-        --cupcake-danger: #ff453a;
-        --cupcake-danger-surface: #2a1214;
-        --cupcake-danger-line: rgb(255 69 58 / 0.28);
-        --cupcake-success: #30d158;
-        --cupcake-success-surface: #102416;
-        --cupcake-success-line: rgb(48 209 88 / 0.28);
-        --cupcake-glass: rgb(28 28 30 / 0.68);
-        --cupcake-glass-line: rgb(255 255 255 / 0.12);
-        --cupcake-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
-        --cupcake-shadow-md: 0 2px 8px rgb(0 0 0 / 0.45), 0 24px 56px -16px rgb(0 0 0 / 0.65);
-    }
+:root.dark {
+    --cupcake-canvas: #0b0b0f;
+    --cupcake-surface: #14141a;
+    --cupcake-surface-subtle: #1d1d26;
+    --cupcake-ink: #f5f5f8;
+    --cupcake-ink-muted: #9898a6;
+    --cupcake-line: #2a2a36;
+    --cupcake-line-strong: #3c3c4c;
+    --cupcake-primary: #f5f5f8;
+    --cupcake-primary-hover: #e2e2ea;
+    --cupcake-primary-ink: #141418;
+    --cupcake-accent: #818cf8;
+    --cupcake-accent-hover: #a5b4fc;
+    --cupcake-accent-ink: #0b0b0f;
+    --cupcake-accent-ring: rgb(129 140 248 / 0.28);
+    --cupcake-rose: #fb7185;
+    --cupcake-danger: #f87171;
+    --cupcake-danger-surface: #2a1216;
+    --cupcake-danger-line: rgb(248 113 113 / 0.28);
+    --cupcake-success: #4ade80;
+    --cupcake-success-surface: #102418;
+    --cupcake-success-line: rgb(74 222 128 / 0.28);
+    --cupcake-glass: rgb(20 20 26 / 0.72);
+    --cupcake-glass-line: rgb(255 255 255 / 0.12);
+    --cupcake-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4), 0 8px 24px rgb(0 0 0 / 0.35);
+    --cupcake-shadow-md: 0 4px 12px rgb(0 0 0 / 0.5), 0 24px 56px -16px rgb(0 0 0 / 0.65);
+    color-scheme: dark;
 }
 
 @theme inline {
@@ -70,9 +78,13 @@
     --color-ink-muted: var(--cupcake-ink-muted);
     --color-line: var(--cupcake-line);
     --color-line-strong: var(--cupcake-line-strong);
+    --color-primary: var(--cupcake-primary);
+    --color-primary-hover: var(--cupcake-primary-hover);
+    --color-primary-ink: var(--cupcake-primary-ink);
     --color-accent: var(--cupcake-accent);
     --color-accent-hover: var(--cupcake-accent-hover);
     --color-accent-ink: var(--cupcake-accent-ink);
+    --color-rose: var(--cupcake-rose);
     --color-danger: var(--cupcake-danger);
     --color-danger-surface: var(--cupcake-danger-surface);
     --color-danger-line: var(--cupcake-danger-line);
@@ -103,15 +115,13 @@
     }
 
     ::selection {
-        background-color: rgb(0 113 227 / 0.2);
+        background-color: rgb(94 92 230 / 0.16);
         color: var(--cupcake-ink);
     }
 
-    @media (prefers-color-scheme: dark) {
-        ::selection {
-            background-color: rgb(10 132 255 / 0.35);
-            color: var(--cupcake-ink);
-        }
+    :root.dark ::selection {
+        background-color: rgb(129 140 248 / 0.32);
+        color: var(--cupcake-ink);
     }
 
     :focus-visible {

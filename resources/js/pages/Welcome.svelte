@@ -40,7 +40,7 @@
                 </Link>
                 <Link
                     href="/register"
-                    class="bg-accent text-accent-ink hover:bg-accent-hover focus-visible:outline-accent inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-medium transition-[background-color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]"
+                    class="bg-primary text-primary-ink hover:bg-primary-hover focus-visible:outline-accent inline-flex h-9 items-center rounded-[10px] px-3.5 text-[13px] font-medium transition-[background-color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]"
                 >
                     Create account
                 </Link>
@@ -74,7 +74,7 @@
                     {:else}
                         <Link
                             href="/register"
-                            class="bg-accent text-accent-ink hover:bg-accent-hover focus-visible:outline-accent inline-flex h-12 items-center justify-center rounded-xl px-6 text-[15px] font-medium transition-[background-color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]"
+                            class="bg-primary text-primary-ink hover:bg-primary-hover focus-visible:outline-accent inline-flex h-12 items-center justify-center rounded-xl px-6 text-[15px] font-medium transition-[background-color,transform] focus-visible:outline-2 focus-visible:outline-offset-2 active:scale-[0.985]"
                         >
                             Get started
                         </Link>

@@ -23,7 +23,7 @@
     }: Props = $props();
 
     const variantClasses: Record<NonNullable<Props['variant']>, string> = {
-        primary: 'bg-accent text-accent-ink hover:bg-accent-hover active:scale-[0.985] disabled:opacity-55',
+        primary: 'bg-primary text-primary-ink hover:bg-primary-hover active:scale-[0.985] disabled:opacity-55',
         secondary:
             'border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-subtle/60 active:scale-[0.985] disabled:opacity-55',
         ghost: 'bg-transparent text-ink hover:bg-surface-subtle active:scale-[0.985] disabled:opacity-50',
