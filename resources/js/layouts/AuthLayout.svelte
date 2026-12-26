@@ -2,7 +2,7 @@
     import { Link } from '@inertiajs/svelte';
     import type { Snippet } from 'svelte';
 
-    import AbstractGlassArt from '@/components/art/AbstractGlassArt.svelte';
+    import AuthStory from '@/components/art/AuthStory.svelte';
     import { BrandMark } from '@/components/ui';
 
     interface Props {
@@ -27,12 +27,12 @@
             </Link>
         </header>
 
-        <!-- Compact art band on mobile/tablet -->
-        <div class="mt-6 h-28 w-full sm:h-36 lg:hidden">
-            <AbstractGlassArt compact interactive={false} class="h-full w-full" />
+        <!-- Compact story visual on mobile/tablet -->
+        <div class="mt-6 h-40 w-full sm:h-48 lg:hidden">
+            <AuthStory compact class="h-full w-full" />
         </div>
 
-        <main class="flex flex-1 flex-col justify-center py-10 lg:py-12">
+        <main class="flex flex-1 flex-col justify-center py-8 lg:py-12">
             <div class="animate-cupcake-enter mx-auto w-full max-w-[380px]">
                 <h1
                     class="text-ink text-[28px] leading-[1.15] font-semibold tracking-[-0.025em] text-balance sm:text-[30px]"
@@ -62,8 +62,8 @@
         </footer>
     </div>
 
-    <!-- Abstract animated glass art panel (desktop) -->
+    <!-- Interactive social story showcase (desktop) -->
     <aside class="hidden p-4 lg:block xl:p-5">
-        <AbstractGlassArt class="h-[calc(100vh-2rem)] min-h-[600px] w-full xl:h-[calc(100vh-2.5rem)]" />
+        <AuthStory class="h-[calc(100vh-2rem)] min-h-[620px] w-full xl:h-[calc(100vh-2.5rem)]" />
     </aside>
 </div>
